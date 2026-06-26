@@ -1,0 +1,73 @@
+{
+  "id": "functional-default-tab-and-header-controls",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "functional-default-tab-and-header-controls",
+    "title": "Functional: Default tab is User Management and header controls are present",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "User Management tab visible",
+        "locatorHint": "[data-testid='tab-user-management']"
+      },
+      {
+        "id": "s3",
+        "action": "assertSelected",
+        "targetDescription": "User Management tab is selected by default",
+        "locatorHint": "[data-testid='tab-user-management']"
+      },
+      {
+        "id": "s4",
+        "action": "assertVisible",
+        "targetDescription": "Roles & Access tab visible",
+        "locatorHint": "[data-testid='tab-roles']"
+      },
+      {
+        "id": "s5",
+        "action": "assertVisible",
+        "targetDescription": "Audit Log tab visible",
+        "locatorHint": "[data-testid='tab-audit']"
+      },
+      {
+        "id": "s6",
+        "action": "assertContainsText",
+        "targetDescription": "Header shows total user count text",
+        "locatorHint": "[data-testid='user-count']",
+        "assertion": "Users"
+      },
+      {
+        "id": "s7",
+        "action": "assertVisible",
+        "targetDescription": "Search input exists",
+        "locatorHint": "[data-testid='search-users-input']"
+      },
+      {
+        "id": "s8",
+        "action": "assertContainsText",
+        "targetDescription": "Invite user button label",
+        "locatorHint": "[data-testid='invite-user-btn']",
+        "assertion": "Invite user"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

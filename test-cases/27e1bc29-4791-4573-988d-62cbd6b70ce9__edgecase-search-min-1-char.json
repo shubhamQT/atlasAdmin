@@ -1,0 +1,61 @@
+{
+  "id": "edgecase-search-min-1-char",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "edgecase-search-min-1-char",
+    "title": "Edge: Minimal 1-character search triggers real-time filtering",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists.",
+      "At least one user contains the letter 'j' in name or email."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "Search input visible",
+        "locatorHint": "[data-testid='search-users-input']"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Type a single character",
+        "locatorHint": "[data-testid='search-users-input']",
+        "value": "j"
+      },
+      {
+        "id": "s4",
+        "action": "wait",
+        "targetDescription": "Wait for live filtering",
+        "value": "400"
+      },
+      {
+        "id": "s5",
+        "action": "assertHidden",
+        "targetDescription": "No-results message should not be shown",
+        "locatorHint": "[data-testid='no-results']"
+      },
+      {
+        "id": "s6",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Some user rows are displayed",
+        "locatorHint": "[data-testid='user-row']"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

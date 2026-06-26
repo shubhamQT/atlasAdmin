@@ -1,0 +1,146 @@
+{
+  "id": "e2e-view-list-default-tab-and-admin-self-toggle-tooltip",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "e2e-view-list-default-tab-and-admin-self-toggle-tooltip",
+    "title": "E2E: View User Management list, verify tabs/header/columns and self-toggle tooltip",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists.",
+      "Logged-in Portal Administrator is included in the user dataset."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "User Management tab visible",
+        "locatorHint": "[data-testid='tab-user-management']"
+      },
+      {
+        "id": "s3",
+        "action": "assertSelected",
+        "targetDescription": "User Management tab is selected by default",
+        "locatorHint": "[data-testid='tab-user-management']"
+      },
+      {
+        "id": "s4",
+        "action": "assertVisible",
+        "targetDescription": "Roles & Access tab is visible",
+        "locatorHint": "[data-testid='tab-roles']"
+      },
+      {
+        "id": "s5",
+        "action": "assertVisible",
+        "targetDescription": "Audit Log tab is visible",
+        "locatorHint": "[data-testid='tab-audit']"
+      },
+      {
+        "id": "s6",
+        "action": "assertContainsText",
+        "targetDescription": "Header shows total user count in 'N Users' format",
+        "locatorHint": "[data-testid='user-count']",
+        "assertion": "Users"
+      },
+      {
+        "id": "s7",
+        "action": "assertVisible",
+        "targetDescription": "Search user input is visible",
+        "locatorHint": "[data-testid='search-users-input']"
+      },
+      {
+        "id": "s8",
+        "action": "assertContainsText",
+        "targetDescription": "Invite user button visible with label",
+        "locatorHint": "[data-testid='invite-user-btn']",
+        "assertion": "Invite user"
+      },
+      {
+        "id": "s9",
+        "action": "assertText",
+        "targetDescription": "Column 1 header: User information",
+        "locatorHint": "table thead th:nth-child(1)",
+        "assertion": "User information"
+      },
+      {
+        "id": "s10",
+        "action": "assertText",
+        "targetDescription": "Column 2 header: Role",
+        "locatorHint": "table thead th:nth-child(2)",
+        "assertion": "Role"
+      },
+      {
+        "id": "s11",
+        "action": "assertText",
+        "targetDescription": "Column 3 header: Status",
+        "locatorHint": "table thead th:nth-child(3)",
+        "assertion": "Status"
+      },
+      {
+        "id": "s12",
+        "action": "assertText",
+        "targetDescription": "Column 4 header: Last active",
+        "locatorHint": "table thead th:nth-child(4)",
+        "assertion": "Last active"
+      },
+      {
+        "id": "s13",
+        "action": "assertText",
+        "targetDescription": "Column 5 header: Account Access",
+        "locatorHint": "table thead th:nth-child(5)",
+        "assertion": "Account Access"
+      },
+      {
+        "id": "s14",
+        "action": "assertCount",
+        "targetDescription": "No additional columns (exactly 5 headers)",
+        "locatorHint": "table thead th"
+      },
+      {
+        "id": "s15",
+        "action": "waitForVisible",
+        "targetDescription": "Current (logged-in) admin row is visible",
+        "locatorHint": "[data-testid='user-row-self']"
+      },
+      {
+        "id": "s16",
+        "action": "assertDisabled",
+        "targetDescription": "Current admin's Account Access toggle is disabled",
+        "locatorHint": "[data-testid='user-row-self'] [data-testid='account-access-toggle']"
+      },
+      {
+        "id": "s17",
+        "action": "hover",
+        "targetDescription": "Hover on disabled toggle to reveal tooltip",
+        "locatorHint": "[data-testid='user-row-self'] [data-testid='account-access-toggle']"
+      },
+      {
+        "id": "s18",
+        "action": "waitForVisible",
+        "targetDescription": "Disabled toggle tooltip appears",
+        "locatorHint": "[role='tooltip']"
+      },
+      {
+        "id": "s19",
+        "action": "assertText",
+        "targetDescription": "Tooltip explains self-access cannot be revoked",
+        "locatorHint": "[role='tooltip']",
+        "assertion": "You cannot revoke your own access."
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

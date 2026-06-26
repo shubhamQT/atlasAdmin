@@ -1,0 +1,99 @@
+{
+  "id": "e2e-pagination-scroll-and-status-toggles",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "e2e-pagination-scroll-and-status-toggles",
+    "title": "E2E: Pagination at 25 per page, vertical scroll, and status/toggle states",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists.",
+      "More than 30 users exist with mixed statuses (Active/Inactive).",
+      "At least one user has never logged in."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "User table is visible",
+        "locatorHint": "[data-testid='user-table']"
+      },
+      {
+        "id": "s3",
+        "action": "assertCount",
+        "targetDescription": "Page shows 25 users per page",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s4",
+        "action": "assertVisible",
+        "targetDescription": "Pagination controls are displayed",
+        "locatorHint": "[data-testid='pagination']"
+      },
+      {
+        "id": "s5",
+        "action": "scrollIntoView",
+        "targetDescription": "Scroll table area to verify vertical scrollability",
+        "locatorHint": "[data-testid='user-table']"
+      },
+      {
+        "id": "s6",
+        "action": "tap",
+        "targetDescription": "Go to next page",
+        "locatorHint": "[data-testid='pagination-next']"
+      },
+      {
+        "id": "s7",
+        "action": "waitForVisible",
+        "targetDescription": "User rows visible on next page",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s8",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Next page has at least one user row",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s9",
+        "action": "assertContainsText",
+        "targetDescription": "Last active shows human-readable time for at least one user",
+        "locatorHint": "[data-testid='last-active-cell']",
+        "assertion": "days ago"
+      },
+      {
+        "id": "s10",
+        "action": "assertContainsText",
+        "targetDescription": "Never-logged-in user shows 'Never'",
+        "locatorHint": "[data-testid='last-active-cell']",
+        "assertion": "Never"
+      },
+      {
+        "id": "s11",
+        "action": "assertVisible",
+        "targetDescription": "At least one ON access toggle present",
+        "locatorHint": "[data-testid='account-access-toggle'][aria-checked='true']"
+      },
+      {
+        "id": "s12",
+        "action": "assertVisible",
+        "targetDescription": "At least one OFF access toggle present",
+        "locatorHint": "[data-testid='account-access-toggle'][aria-checked='false']"
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

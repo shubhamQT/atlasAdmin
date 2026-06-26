@@ -1,0 +1,76 @@
+{
+  "id": "functional-table-columns-order-and-count",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "functional-table-columns-order-and-count",
+    "title": "Functional: Table columns exact order and no extras",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "User table header visible",
+        "locatorHint": "table thead"
+      },
+      {
+        "id": "s3",
+        "action": "assertText",
+        "targetDescription": "Column 1 header: User information",
+        "locatorHint": "table thead th:nth-child(1)",
+        "assertion": "User information"
+      },
+      {
+        "id": "s4",
+        "action": "assertText",
+        "targetDescription": "Column 2 header: Role",
+        "locatorHint": "table thead th:nth-child(2)",
+        "assertion": "Role"
+      },
+      {
+        "id": "s5",
+        "action": "assertText",
+        "targetDescription": "Column 3 header: Status",
+        "locatorHint": "table thead th:nth-child(3)",
+        "assertion": "Status"
+      },
+      {
+        "id": "s6",
+        "action": "assertText",
+        "targetDescription": "Column 4 header: Last active",
+        "locatorHint": "table thead th:nth-child(4)",
+        "assertion": "Last active"
+      },
+      {
+        "id": "s7",
+        "action": "assertText",
+        "targetDescription": "Column 5 header: Account Access",
+        "locatorHint": "table thead th:nth-child(5)",
+        "assertion": "Account Access"
+      },
+      {
+        "id": "s8",
+        "action": "assertCount",
+        "targetDescription": "Ensure exactly 5 columns",
+        "locatorHint": "table thead th"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

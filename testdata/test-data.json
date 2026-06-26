@@ -1,1 +1,16 @@
-{}
+{
+  "e2eRealTimeSearchFiltersCaseInsensitivelyAndShowsEmptyState": {
+    "enterLowercaseQueryJohn": "john",
+    "enterUppercaseQueryJohnToConfirmCaseInsensitiveMatching": "JOHN",
+    "enterNonMatchingQueryToTriggerEmptyState": "no-match-xyz"
+  },
+  "edgeMinimal1CharacterSearchTriggersRealTimeFiltering": {
+    "typeASingleCharacter": "j"
+  },
+  "edgeVeryLongSearchStringYieldsNoResultsMessageWithFullQuery": {
+    "enterAVeryLongNonMatchingQuery512Chars": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "edgeClearingSearchResetsResultsTo25PerPageAndShowsPagination": {
+    "applyANarrowingSearch": "john"
+  }
+}

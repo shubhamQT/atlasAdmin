@@ -1,0 +1,714 @@
+{
+  "id": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "model": "gpt-5",
+  "createdAt": "2026-06-26T09:44:32.841Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "Admin User Management - UM-001",
+    "cases": [
+      {
+        "id": "e2e-view-list-default-tab-and-admin-self-toggle-tooltip",
+        "title": "E2E: View User Management list, verify tabs/header/columns and self-toggle tooltip",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists.",
+          "Logged-in Portal Administrator is included in the user dataset."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "User Management tab visible",
+            "locatorHint": "[data-testid='tab-user-management']"
+          },
+          {
+            "id": "s3",
+            "action": "assertSelected",
+            "targetDescription": "User Management tab is selected by default",
+            "locatorHint": "[data-testid='tab-user-management']"
+          },
+          {
+            "id": "s4",
+            "action": "assertVisible",
+            "targetDescription": "Roles & Access tab is visible",
+            "locatorHint": "[data-testid='tab-roles']"
+          },
+          {
+            "id": "s5",
+            "action": "assertVisible",
+            "targetDescription": "Audit Log tab is visible",
+            "locatorHint": "[data-testid='tab-audit']"
+          },
+          {
+            "id": "s6",
+            "action": "assertContainsText",
+            "targetDescription": "Header shows total user count in 'N Users' format",
+            "locatorHint": "[data-testid='user-count']",
+            "assertion": "Users"
+          },
+          {
+            "id": "s7",
+            "action": "assertVisible",
+            "targetDescription": "Search user input is visible",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s8",
+            "action": "assertContainsText",
+            "targetDescription": "Invite user button visible with label",
+            "locatorHint": "[data-testid='invite-user-btn']",
+            "assertion": "Invite user"
+          },
+          {
+            "id": "s9",
+            "action": "assertText",
+            "targetDescription": "Column 1 header: User information",
+            "locatorHint": "table thead th:nth-child(1)",
+            "assertion": "User information"
+          },
+          {
+            "id": "s10",
+            "action": "assertText",
+            "targetDescription": "Column 2 header: Role",
+            "locatorHint": "table thead th:nth-child(2)",
+            "assertion": "Role"
+          },
+          {
+            "id": "s11",
+            "action": "assertText",
+            "targetDescription": "Column 3 header: Status",
+            "locatorHint": "table thead th:nth-child(3)",
+            "assertion": "Status"
+          },
+          {
+            "id": "s12",
+            "action": "assertText",
+            "targetDescription": "Column 4 header: Last active",
+            "locatorHint": "table thead th:nth-child(4)",
+            "assertion": "Last active"
+          },
+          {
+            "id": "s13",
+            "action": "assertText",
+            "targetDescription": "Column 5 header: Account Access",
+            "locatorHint": "table thead th:nth-child(5)",
+            "assertion": "Account Access"
+          },
+          {
+            "id": "s14",
+            "action": "assertCount",
+            "targetDescription": "No additional columns (exactly 5 headers)",
+            "locatorHint": "table thead th"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Current (logged-in) admin row is visible",
+            "locatorHint": "[data-testid='user-row-self']"
+          },
+          {
+            "id": "s16",
+            "action": "assertDisabled",
+            "targetDescription": "Current admin's Account Access toggle is disabled",
+            "locatorHint": "[data-testid='user-row-self'] [data-testid='account-access-toggle']"
+          },
+          {
+            "id": "s17",
+            "action": "hover",
+            "targetDescription": "Hover on disabled toggle to reveal tooltip",
+            "locatorHint": "[data-testid='user-row-self'] [data-testid='account-access-toggle']"
+          },
+          {
+            "id": "s18",
+            "action": "waitForVisible",
+            "targetDescription": "Disabled toggle tooltip appears",
+            "locatorHint": "[role='tooltip']"
+          },
+          {
+            "id": "s19",
+            "action": "assertText",
+            "targetDescription": "Tooltip explains self-access cannot be revoked",
+            "locatorHint": "[role='tooltip']",
+            "assertion": "You cannot revoke your own access."
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "e2e-search-realtime-case-insensitive-empty-state",
+        "title": "E2E: Real-time search filters case-insensitively and shows empty state",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists.",
+          "At least one user with name or email containing 'john' exists."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "Search input visible",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Enter lowercase query 'john'",
+            "locatorHint": "[data-testid='search-users-input']",
+            "value": "john"
+          },
+          {
+            "id": "s4",
+            "action": "wait",
+            "targetDescription": "Wait for real-time filtering",
+            "value": "500"
+          },
+          {
+            "id": "s5",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "At least one user row is shown",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s6",
+            "action": "fill",
+            "targetDescription": "Enter uppercase query 'JOHN' to confirm case-insensitive matching",
+            "locatorHint": "[data-testid='search-users-input']",
+            "value": "JOHN"
+          },
+          {
+            "id": "s7",
+            "action": "wait",
+            "targetDescription": "Wait for filter update",
+            "value": "400"
+          },
+          {
+            "id": "s8",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Results remain present (case-insensitive)",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "Enter non-matching query to trigger empty state",
+            "locatorHint": "[data-testid='search-users-input']",
+            "value": "no-match-xyz"
+          },
+          {
+            "id": "s10",
+            "action": "wait",
+            "targetDescription": "Wait for filter update",
+            "value": "400"
+          },
+          {
+            "id": "s11",
+            "action": "assertVisible",
+            "targetDescription": "Empty-state message is displayed",
+            "locatorHint": "[data-testid='no-results']"
+          },
+          {
+            "id": "s12",
+            "action": "assertText",
+            "targetDescription": "Empty-state text matches required format with query",
+            "locatorHint": "[data-testid='no-results']",
+            "assertion": "No users found for 'no-match-xyz'."
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "e2e-pagination-scroll-and-status-toggles",
+        "title": "E2E: Pagination at 25 per page, vertical scroll, and status/toggle states",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists.",
+          "More than 30 users exist with mixed statuses (Active/Inactive).",
+          "At least one user has never logged in."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "User table is visible",
+            "locatorHint": "[data-testid='user-table']"
+          },
+          {
+            "id": "s3",
+            "action": "assertCount",
+            "targetDescription": "Page shows 25 users per page",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s4",
+            "action": "assertVisible",
+            "targetDescription": "Pagination controls are displayed",
+            "locatorHint": "[data-testid='pagination']"
+          },
+          {
+            "id": "s5",
+            "action": "scrollIntoView",
+            "targetDescription": "Scroll table area to verify vertical scrollability",
+            "locatorHint": "[data-testid='user-table']"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Go to next page",
+            "locatorHint": "[data-testid='pagination-next']"
+          },
+          {
+            "id": "s7",
+            "action": "waitForVisible",
+            "targetDescription": "User rows visible on next page",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s8",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Next page has at least one user row",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s9",
+            "action": "assertContainsText",
+            "targetDescription": "Last active shows human-readable time for at least one user",
+            "locatorHint": "[data-testid='last-active-cell']",
+            "assertion": "days ago"
+          },
+          {
+            "id": "s10",
+            "action": "assertContainsText",
+            "targetDescription": "Never-logged-in user shows 'Never'",
+            "locatorHint": "[data-testid='last-active-cell']",
+            "assertion": "Never"
+          },
+          {
+            "id": "s11",
+            "action": "assertVisible",
+            "targetDescription": "At least one ON access toggle present",
+            "locatorHint": "[data-testid='account-access-toggle'][aria-checked='true']"
+          },
+          {
+            "id": "s12",
+            "action": "assertVisible",
+            "targetDescription": "At least one OFF access toggle present",
+            "locatorHint": "[data-testid='account-access-toggle'][aria-checked='false']"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "functional-default-tab-and-header-controls",
+        "title": "Functional: Default tab is User Management and header controls are present",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "User Management tab visible",
+            "locatorHint": "[data-testid='tab-user-management']"
+          },
+          {
+            "id": "s3",
+            "action": "assertSelected",
+            "targetDescription": "User Management tab is selected by default",
+            "locatorHint": "[data-testid='tab-user-management']"
+          },
+          {
+            "id": "s4",
+            "action": "assertVisible",
+            "targetDescription": "Roles & Access tab visible",
+            "locatorHint": "[data-testid='tab-roles']"
+          },
+          {
+            "id": "s5",
+            "action": "assertVisible",
+            "targetDescription": "Audit Log tab visible",
+            "locatorHint": "[data-testid='tab-audit']"
+          },
+          {
+            "id": "s6",
+            "action": "assertContainsText",
+            "targetDescription": "Header shows total user count text",
+            "locatorHint": "[data-testid='user-count']",
+            "assertion": "Users"
+          },
+          {
+            "id": "s7",
+            "action": "assertVisible",
+            "targetDescription": "Search input exists",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s8",
+            "action": "assertContainsText",
+            "targetDescription": "Invite user button label",
+            "locatorHint": "[data-testid='invite-user-btn']",
+            "assertion": "Invite user"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "functional-table-columns-order-and-count",
+        "title": "Functional: Table columns exact order and no extras",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "User table header visible",
+            "locatorHint": "table thead"
+          },
+          {
+            "id": "s3",
+            "action": "assertText",
+            "targetDescription": "Column 1 header: User information",
+            "locatorHint": "table thead th:nth-child(1)",
+            "assertion": "User information"
+          },
+          {
+            "id": "s4",
+            "action": "assertText",
+            "targetDescription": "Column 2 header: Role",
+            "locatorHint": "table thead th:nth-child(2)",
+            "assertion": "Role"
+          },
+          {
+            "id": "s5",
+            "action": "assertText",
+            "targetDescription": "Column 3 header: Status",
+            "locatorHint": "table thead th:nth-child(3)",
+            "assertion": "Status"
+          },
+          {
+            "id": "s6",
+            "action": "assertText",
+            "targetDescription": "Column 4 header: Last active",
+            "locatorHint": "table thead th:nth-child(4)",
+            "assertion": "Last active"
+          },
+          {
+            "id": "s7",
+            "action": "assertText",
+            "targetDescription": "Column 5 header: Account Access",
+            "locatorHint": "table thead th:nth-child(5)",
+            "assertion": "Account Access"
+          },
+          {
+            "id": "s8",
+            "action": "assertCount",
+            "targetDescription": "Ensure exactly 5 columns",
+            "locatorHint": "table thead th"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "functional-status-badges-and-toggle-states",
+        "title": "Functional: Status badges and Account Access toggle states",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists.",
+          "User dataset includes at least one Active and one Inactive user."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "User table rows visible",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s3",
+            "action": "assertVisible",
+            "targetDescription": "Active status badge is shown",
+            "locatorHint": "[data-testid='status-badge'][data-status='Active']"
+          },
+          {
+            "id": "s4",
+            "action": "assertVisible",
+            "targetDescription": "Inactive status badge is shown",
+            "locatorHint": "[data-testid='status-badge'][data-status='Inactive']"
+          },
+          {
+            "id": "s5",
+            "action": "assertVisible",
+            "targetDescription": "At least one ON Account Access toggle is present",
+            "locatorHint": "[data-testid='account-access-toggle'][aria-checked='true']"
+          },
+          {
+            "id": "s6",
+            "action": "assertVisible",
+            "targetDescription": "At least one OFF Account Access toggle is present",
+            "locatorHint": "[data-testid='account-access-toggle'][aria-checked='false']"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "edgecase-search-min-1-char",
+        "title": "Edge: Minimal 1-character search triggers real-time filtering",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists.",
+          "At least one user contains the letter 'j' in name or email."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "Search input visible",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Type a single character",
+            "locatorHint": "[data-testid='search-users-input']",
+            "value": "j"
+          },
+          {
+            "id": "s4",
+            "action": "wait",
+            "targetDescription": "Wait for live filtering",
+            "value": "400"
+          },
+          {
+            "id": "s5",
+            "action": "assertHidden",
+            "targetDescription": "No-results message should not be shown",
+            "locatorHint": "[data-testid='no-results']"
+          },
+          {
+            "id": "s6",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Some user rows are displayed",
+            "locatorHint": "[data-testid='user-row']"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "edgecase-search-very-long-string-no-results",
+        "title": "Edge: Very long search string yields no results message with full query",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "Search input visible",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Enter a very long non-matching query (512 chars)",
+            "locatorHint": "[data-testid='search-users-input']",
+            "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          {
+            "id": "s4",
+            "action": "wait",
+            "targetDescription": "Wait for live filtering",
+            "value": "500"
+          },
+          {
+            "id": "s5",
+            "action": "assertVisible",
+            "targetDescription": "Empty-state message is displayed",
+            "locatorHint": "[data-testid='no-results']"
+          },
+          {
+            "id": "s6",
+            "action": "assertText",
+            "targetDescription": "Empty-state shows full long query",
+            "locatorHint": "[data-testid='no-results']",
+            "assertion": "No users found for 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'."
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "edgecase-clear-search-resets-results-and-pagination",
+        "title": "Edge: Clearing search resets results to 25 per page and shows pagination",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Authenticated Portal Administrator session exists.",
+          "More than 30 users exist.",
+          "At least one user with name or email containing 'john' exists."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Admin URL",
+            "value": "https://qa-atlas.qtsolvdev.com/admin"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "Search input visible",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Apply a narrowing search",
+            "locatorHint": "[data-testid='search-users-input']",
+            "value": "john"
+          },
+          {
+            "id": "s4",
+            "action": "wait",
+            "targetDescription": "Wait for filtering",
+            "value": "400"
+          },
+          {
+            "id": "s5",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Filtered list shows at least one row",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s6",
+            "action": "clear",
+            "targetDescription": "Clear the search input",
+            "locatorHint": "[data-testid='search-users-input']"
+          },
+          {
+            "id": "s7",
+            "action": "wait",
+            "targetDescription": "Wait for list to reset",
+            "value": "400"
+          },
+          {
+            "id": "s8",
+            "action": "assertCount",
+            "targetDescription": "List resets to 25 rows (page size)",
+            "locatorHint": "[data-testid='user-row']"
+          },
+          {
+            "id": "s9",
+            "action": "assertVisible",
+            "targetDescription": "Pagination controls visible after reset",
+            "locatorHint": "[data-testid='pagination']"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@regression"
+        ]
+      }
+    ]
+  }
+}

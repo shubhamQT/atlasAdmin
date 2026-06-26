@@ -1,0 +1,60 @@
+{
+  "id": "functional-status-badges-and-toggle-states",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "functional-status-badges-and-toggle-states",
+    "title": "Functional: Status badges and Account Access toggle states",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists.",
+      "User dataset includes at least one Active and one Inactive user."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "User table rows visible",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s3",
+        "action": "assertVisible",
+        "targetDescription": "Active status badge is shown",
+        "locatorHint": "[data-testid='status-badge'][data-status='Active']"
+      },
+      {
+        "id": "s4",
+        "action": "assertVisible",
+        "targetDescription": "Inactive status badge is shown",
+        "locatorHint": "[data-testid='status-badge'][data-status='Inactive']"
+      },
+      {
+        "id": "s5",
+        "action": "assertVisible",
+        "targetDescription": "At least one ON Account Access toggle is present",
+        "locatorHint": "[data-testid='account-access-toggle'][aria-checked='true']"
+      },
+      {
+        "id": "s6",
+        "action": "assertVisible",
+        "targetDescription": "At least one OFF Account Access toggle is present",
+        "locatorHint": "[data-testid='account-access-toggle'][aria-checked='false']"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

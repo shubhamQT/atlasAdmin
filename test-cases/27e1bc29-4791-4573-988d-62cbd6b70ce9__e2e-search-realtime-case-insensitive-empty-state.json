@@ -1,0 +1,100 @@
+{
+  "id": "e2e-search-realtime-case-insensitive-empty-state",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "e2e-search-realtime-case-insensitive-empty-state",
+    "title": "E2E: Real-time search filters case-insensitively and shows empty state",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists.",
+      "At least one user with name or email containing 'john' exists."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "Search input visible",
+        "locatorHint": "[data-testid='search-users-input']"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Enter lowercase query 'john'",
+        "locatorHint": "[data-testid='search-users-input']",
+        "value": "john"
+      },
+      {
+        "id": "s4",
+        "action": "wait",
+        "targetDescription": "Wait for real-time filtering",
+        "value": "500"
+      },
+      {
+        "id": "s5",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "At least one user row is shown",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s6",
+        "action": "fill",
+        "targetDescription": "Enter uppercase query 'JOHN' to confirm case-insensitive matching",
+        "locatorHint": "[data-testid='search-users-input']",
+        "value": "JOHN"
+      },
+      {
+        "id": "s7",
+        "action": "wait",
+        "targetDescription": "Wait for filter update",
+        "value": "400"
+      },
+      {
+        "id": "s8",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Results remain present (case-insensitive)",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s9",
+        "action": "fill",
+        "targetDescription": "Enter non-matching query to trigger empty state",
+        "locatorHint": "[data-testid='search-users-input']",
+        "value": "no-match-xyz"
+      },
+      {
+        "id": "s10",
+        "action": "wait",
+        "targetDescription": "Wait for filter update",
+        "value": "400"
+      },
+      {
+        "id": "s11",
+        "action": "assertVisible",
+        "targetDescription": "Empty-state message is displayed",
+        "locatorHint": "[data-testid='no-results']"
+      },
+      {
+        "id": "s12",
+        "action": "assertText",
+        "targetDescription": "Empty-state text matches required format with query",
+        "locatorHint": "[data-testid='no-results']",
+        "assertion": "No users found for 'no-match-xyz'."
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

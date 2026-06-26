@@ -1,0 +1,80 @@
+{
+  "id": "edgecase-clear-search-resets-results-and-pagination",
+  "testPlanId": "27e1bc29-4791-4573-988d-62cbd6b70ce9",
+  "requirementId": "1bc1b45c-46c2-4ce2-949a-0ca21f4bf667",
+  "suiteName": "Admin User Management - UM-001",
+  "case": {
+    "id": "edgecase-clear-search-resets-results-and-pagination",
+    "title": "Edge: Clearing search resets results to 25 per page and shows pagination",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Authenticated Portal Administrator session exists.",
+      "More than 30 users exist.",
+      "At least one user with name or email containing 'john' exists."
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Admin URL",
+        "value": "https://qa-atlas.qtsolvdev.com/admin"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "Search input visible",
+        "locatorHint": "[data-testid='search-users-input']"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Apply a narrowing search",
+        "locatorHint": "[data-testid='search-users-input']",
+        "value": "john"
+      },
+      {
+        "id": "s4",
+        "action": "wait",
+        "targetDescription": "Wait for filtering",
+        "value": "400"
+      },
+      {
+        "id": "s5",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Filtered list shows at least one row",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s6",
+        "action": "clear",
+        "targetDescription": "Clear the search input",
+        "locatorHint": "[data-testid='search-users-input']"
+      },
+      {
+        "id": "s7",
+        "action": "wait",
+        "targetDescription": "Wait for list to reset",
+        "value": "400"
+      },
+      {
+        "id": "s8",
+        "action": "assertCount",
+        "targetDescription": "List resets to 25 rows (page size)",
+        "locatorHint": "[data-testid='user-row']"
+      },
+      {
+        "id": "s9",
+        "action": "assertVisible",
+        "targetDescription": "Pagination controls visible after reset",
+        "locatorHint": "[data-testid='pagination']"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

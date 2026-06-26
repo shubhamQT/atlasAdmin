@@ -1,7 +1,5 @@
 {
-  "baseURL": "https://example.com",
-  "username": "admin@example.com",
-  "password": "changeme",
+  "baseURL": "https://qa-atlas.qtsolvdev.com/admin",
   "browser": "chromium",
   "headless": true,
   "timeout": 30000,
